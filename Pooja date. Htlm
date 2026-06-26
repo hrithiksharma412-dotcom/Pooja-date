@@ -1,0 +1,162 @@
+echo "# Pooja-date" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/hrithiksharma412-dotcom/Pooja-date.git
+git push -u origin main<!DOCTYPE html>
+<html>
+<head>
+<title>Date Invitation for Pooja ❤️</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:Arial;
+}
+
+.card {
+  background:white;
+  width:330px;
+  padding:30px;
+  text-align:center;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+  color:#ff4b6e;
+}
+
+p {
+  font-size:18px;
+}
+
+button {
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes {
+  background:#ff4b6e;
+  color:white;
+}
+
+#no {
+  background:#777;
+  color:white;
+  position:absolute;
+}
+
+input {
+  width:85%;
+  padding:10px;
+  margin:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+#datePage {
+  display:none;
+}
+
+#msg {
+  color:green;
+  font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="question">
+
+<h1>Hey Pooja ❤️</h1>
+
+<p>
+Will you go on a date with me? 😊
+</p>
+
+<button id="yes" onclick="yesClick()">Yes ❤️</button>
+
+<button id="no" onmouseover="moveNo()">No 😢</button>
+
+</div>
+
+
+<div id="datePage">
+
+<h1>Yay Pooja ❤️</h1>
+
+<p>
+Tell me when you are free for our date 😊
+</p>
+
+<p>Select Date:</p>
+<input type="date" id="date">
+
+<p>Select Time:</p>
+<input type="time" id="time">
+
+<br>
+
+<button id="yes" onclick="confirmDate()">Confirm 💕</button>
+
+<div id="msg"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function yesClick(){
+document.getElementById("question").style.display="none";
+document.getElementById("datePage").style.display="block";
+}
+
+
+function moveNo(){
+let no=document.getElementById("no");
+
+let x=Math.random()*250;
+let y=Math.random()*200;
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+
+function confirmDate(){
+
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+if(date && time){
+document.getElementById("msg").innerHTML=
+"Our date is fixed ❤️<br>"+date+" at "+time+" 😊";
+}
+else{
+document.getElementById("msg").innerHTML=
+"Please select date and time ❤️";
+}
+
+}
+
+</script>
+
+</body>
+</html>
